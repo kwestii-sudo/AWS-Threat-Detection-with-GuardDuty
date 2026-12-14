@@ -199,6 +199,7 @@ The final hands-on session took approximately seven hours, with additional setup
 
 ## References and attribution
 
+- [My NextWork project documentation — Threat Detection with GuardDuty](https://nextwork.ai/kelvin-wii/docs/d3694045-8dc9-5910-99bc-061c82f1bccd) — my completed project write-up.
 - [NextWork — Threat Detection with GuardDuty](https://nextwork.ai/projects/d3694045-8dc9-5910-99bc-061c82f1bccd) — guided lab and supplied infrastructure template.
 - [Amazon GuardDuty documentation](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)
 - [Malware Protection for S3](https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection-s3.html)
