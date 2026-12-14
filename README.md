@@ -19,7 +19,7 @@
 
 **Evidence:** [Architecture](architecture/aws-guardduty-architecture.svg) · [Screenshot index](screenshots/README.md)
 
-> Screenshot publishing: 16 selected, redacted screenshots are prepared separately for upload into `screenshots/`. The inline images will display after upload. Raw credentials, exploit payloads and live resource endpoints are excluded.
+> **Screenshot evidence:** 16 selected, redacted project screenshots are included inline below. Raw credentials, exploit payloads and live resource endpoints are excluded.
 
 ## Table of contents
 
@@ -78,15 +78,15 @@ This guided NextWork lab uses OWASP Juice Shop, an intentionally vulnerable trai
 
 I configured a $1 monthly budget before deployment. Authorization failures revealed missing CloudFormation, S3 and Systems Manager permissions. I reviewed the error messages and adjusted the lab permissions. Some of the permissions used for troubleshooting were broader than production least privilege.
 
-![Budget alert](screenshots/01-budget-alert.webp)
+![Budget alert](01-budget-alert.webp)
 
 **Evidence:** Healthy budget status. A budget notification is not a spending cap.
 
-![CloudFormation authorization error](screenshots/02-cloudformation-access-denied.webp)
+![CloudFormation authorization error](02-cloudformation-access-denied.webp)
 
-![S3 template permission error](screenshots/03-s3-template-permission.webp)
+![S3 template permission error](03-s3-template-permission.webp)
 
-![SSM parameter authorization error](screenshots/04-ssm-permission-denied.webp)
+![SSM parameter authorization error](04-ssm-permission-denied.webp)
 
 **Why it matters:** Deployment errors identify missing service permissions and dependencies.
 
@@ -94,11 +94,11 @@ I configured a $1 monthly budget before deployment. Authorization failures revea
 
 An initial attempt failed with a GuardDuty subscription-related 403 response. After resolving account setup, I redeployed the environment.
 
-![GuardDuty subscription error](screenshots/05-guardduty-subscription-error.webp)
+![GuardDuty subscription error](05-guardduty-subscription-error.webp)
 
-![CloudFormation resources](screenshots/06-cloudformation-resources.webp)
+![CloudFormation resources](06-cloudformation-resources.webp)
 
-![GuardDuty trial status](screenshots/07-guardduty-trial.webp)
+![GuardDuty trial status](07-guardduty-trial.webp)
 
 **Evidence:** The stack resource list displays creation-complete statuses for the detector, CloudFront distribution, EventBridge resources and state machine. The usage screen confirms the displayed trial status.
 
@@ -106,11 +106,11 @@ An initial attempt failed with a GuardDuty subscription-related 403 response. Af
 
 I investigated repeated EC2 replacements associated with load balancer health-check failures. I monitored Auto Scaling activity and eventually verified a healthy EC2 target and working Juice Shop application.
 
-![Auto Scaling troubleshooting](screenshots/08-autoscaling-troubleshooting.webp)
+![Auto Scaling troubleshooting](08-autoscaling-troubleshooting.webp)
 
-![Healthy target](screenshots/09-healthy-target.webp)
+![Healthy target](09-healthy-target.webp)
 
-![Juice Shop deployed](screenshots/10-juice-shop-deployed.webp)
+![Juice Shop deployed](10-juice-shop-deployed.webp)
 
 **Why it matters:** Workload health and application availability must be established before evaluating security detections.
 
@@ -122,9 +122,9 @@ I intentionally exclude credential values, tokens, exploit payloads, resource en
 
 ### 5. Investigate the GuardDuty credential finding
 
-![High-severity credential finding](screenshots/11-credential-finding.webp)
+![High-severity credential finding](11-credential-finding.webp)
 
-![Finding API and actor details](screenshots/12-finding-api-action.webp)
+![Finding API and actor details](12-finding-api-action.webp)
 
 | Finding attribute | Observed evidence |
 | --- | --- |
@@ -143,15 +143,15 @@ GuardDuty identified use of instance-role credentials from a remote AWS account.
 
 The lab user initially lacked permission to create the required service role. I used elevated setup access to create the role and policy, selected the whole project bucket and object tagging, and then returned to the lab user.
 
-![Malware Protection configuration](screenshots/13-malware-protection-role.webp)
+![Malware Protection configuration](13-malware-protection-role.webp)
 
 I uploaded a 68-byte EICAR test file, a harmless standardized signature used to test malware detection.
 
-![EICAR upload success](screenshots/14-eicar-upload.webp)
+![EICAR upload success](14-eicar-upload.webp)
 
-![High-severity malware finding](screenshots/15-malware-finding.webp)
+![High-severity malware finding](15-malware-finding.webp)
 
-![S3 object and bucket details](screenshots/16-malware-resource-details.webp)
+![S3 object and bucket details](16-malware-resource-details.webp)
 
 **Evidence:** GuardDuty produced `Object:S3/MaliciousFile` with HIGH severity and identified the EICAR signature as a security risk (not a virus). The affected bucket displayed NOT_PUBLIC access and AES256 encryption. Detection was verified; automatic quarantine, deletion, or tag-based access enforcement was not demonstrated.
 
