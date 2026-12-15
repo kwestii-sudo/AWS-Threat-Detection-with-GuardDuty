@@ -1,6 +1,6 @@
 # Screenshot evidence
 
-The following files are the curated, redacted lab captures. The images are stored in this folder and displayed inline in the main README. Raw credential screenshots and exploit payloads are intentionally excluded; the original collection contains duplicates.
+The following files are the curated, redacted lab captures. The images are stored in this folder and displayed inline in the main README. Unredacted credentials and exploit payloads are intentionally excluded; the original collection contains duplicates.
 
 | File | Evidence |
 |---|---|
@@ -20,5 +20,7 @@ The following files are the curated, redacted lab captures. The images are store
 | [14-eicar-upload.webp](14-eicar-upload.webp) | Successful EICAR upload |
 | [15-malware-finding.webp](15-malware-finding.webp) | High-severity S3 malware finding |
 | [16-malware-resource-details.webp](16-malware-resource-details.webp) | Affected object and bucket details |
+| [17-credential-exposure-redacted.png](17-credential-exposure-redacted.png) | Redacted evidence of temporary credential exposure (upload pending) |
+| [18-s3-access-result-redacted.png](18-s3-access-result-redacted.png) | Redacted evidence of synthetic S3 object access (upload pending) |
 
-Review redactions before making images public. All 16 image files are organized in this folder.
+Review redactions before making images public. The original 16 image files are organized in this folder; two additional redacted PNGs are prepared for upload.
