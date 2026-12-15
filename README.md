@@ -120,6 +120,18 @@ In the authorized training environment I explored SQL injection and command inje
 
 I intentionally exclude credential values, tokens, exploit payloads, resource endpoints and procedural exploitation commands. The focus of this portfolio is defensive analysis.
 
+**Evidence — credential exposure (redacted)**
+
+![Redacted CloudShell evidence of temporary credential exposure](screenshots/17-credential-exposure-redacted.png)
+
+The lab output shows successful retrieval of a credential response. All credential values and identifying connection details are withheld.
+
+**Evidence — simulated S3 access (redacted)**
+
+![Redacted CloudShell output confirming access to a synthetic S3 object](screenshots/18-s3-access-result-redacted.png)
+
+The displayed synthetic file content confirms the simulated access result. The command history and bucket URI are withheld. These two images will render after the prepared redacted PNGs are uploaded.
+
 ### 5. Investigate the GuardDuty credential finding
 
 ![High-severity credential finding](screenshots/11-credential-finding.webp)
