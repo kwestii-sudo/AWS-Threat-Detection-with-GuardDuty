@@ -20,7 +20,7 @@ The following files are the curated, redacted lab captures. The images are store
 | [14-eicar-upload.webp](14-eicar-upload.webp) | Successful EICAR upload |
 | [15-malware-finding.webp](15-malware-finding.webp) | High-severity S3 malware finding |
 | [16-malware-resource-details.webp](16-malware-resource-details.webp) | Affected object and bucket details |
-| [17-credential-exposure-redacted.png](17-credential-exposure-redacted.png) | Redacted evidence of temporary credential exposure (upload pending) |
-| [18-s3-access-result-redacted.png](18-s3-access-result-redacted.png) | Redacted evidence of synthetic S3 object access (upload pending) |
+| [17-credential-exposure-redacted.png](17-credential-exposure-redacted.png) | Redacted evidence of temporary credential exposure |
+| [18-s3-access-result-redacted.png](18-s3-access-result-redacted.png) | Redacted evidence of synthetic S3 object access |
 
-Review redactions before making images public. The original 16 image files are organized in this folder; two additional redacted PNGs are prepared for upload.
+Review redactions before making images public. All 18 image files are organized in this folder.

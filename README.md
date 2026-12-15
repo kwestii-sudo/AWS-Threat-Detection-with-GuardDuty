@@ -19,7 +19,7 @@
 
 **Evidence:** [Architecture](architecture/aws-guardduty-architecture.svg) · [Screenshot index](screenshots/README.md)
 
-> **Screenshot evidence:** 16 selected, redacted project screenshots are included inline below. Raw credentials, exploit payloads and live resource endpoints are excluded.
+> **Screenshot evidence:** 18 selected, redacted project screenshots are included inline below. Raw credentials, exploit payloads and live resource endpoints are excluded.
 
 ## Table of contents
 
@@ -130,7 +130,7 @@ The lab output shows successful retrieval of a credential response. All credenti
 
 ![Redacted CloudShell output confirming access to a synthetic S3 object](screenshots/18-s3-access-result-redacted.png)
 
-The displayed synthetic file content confirms the simulated access result. The command history and bucket URI are withheld. These two images will render after the prepared redacted PNGs are uploaded.
+The displayed synthetic file content confirms the simulated access result. The command history and bucket URI are withheld.
 
 ### 5. Investigate the GuardDuty credential finding
 
