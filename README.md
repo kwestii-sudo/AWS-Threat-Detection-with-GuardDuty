@@ -176,6 +176,17 @@ I uploaded a 68-byte EICAR test file, a harmless standardized signature used to 
 
 The supplied CloudFormation template defines an EventBridge rule matching instance-credential-exfiltration findings. Its Step Functions target applies an IAM deny policy for sessions issued before the supplied finding timestamp. The workflow was provisioned, but the evidence does not establish a successful execution or a subsequent denied access attempt.
 
+### Detection and response validation boundaries
+
+| Stage | Verified in this lab | Proposed next step |
+| --- | --- | --- |
+| Infrastructure setup | Stack deployment and healthy target after troubleshooting | Validate required permissions and remove broad setup access |
+| Identity incident | Synthetic object access and corresponding high-severity finding | Correlate API history and identity sessions; contain and revoke compromised credentials through approved procedures |
+| Storage malware test | EICAR upload and high-severity malicious-file finding | Validate scan-status access policy or approved quarantine process |
+| Event-driven response | Workflow provisioned by the supplied template | Verify execution, policy effects and recovery in a controlled test |
+
+An EC2 workload role supplies temporary credentials for authorized application activity. Exposing those credentials can allow use of the role outside the intended workload context; the demonstrated impact here was access to synthetic data, not unrestricted access to AWS. A GuardDuty finding provides evidence of suspicious activity, not proof of every aspect of a compromise. An analyst would correlate the identity, API action, timestamp and affected resource with CloudTrail and workload logs. Detection generation is distinct from containment; automated remediation execution and quarantine were not verified.
+
 ## Troubleshooting and lessons learned
 
 | Challenge | Investigation |
